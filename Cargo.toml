@@ -81,7 +81,7 @@ commitment = { git = "https://github.com/dwallet-labs/inkrypto", rev = "29d2bcf"
 twopc_mpc = { git = "https://github.com/dwallet-labs/inkrypto", features = ["secp256k1", "class_groups"], rev = "29d2bcf"}
 group = { git = "https://github.com/dwallet-labs/inkrypto", features = ["os_rng"], rev = "29d2bcf"}
 homomorphic_encryption = { git = "https://github.com/dwallet-labs/inkrypto", rev = "29d2bcf"}
-anyhow = "1.0.71"
+anyhow = "1.0.100"
 arc-swap = { version = "1.5.1", features = ["serde"] }
 assert_cmd = "2.0.6"
 async-trait = "0.1.61"
