@@ -472,6 +472,17 @@ dependencies = [
 ]
 
 [[package]]
+name = "ark-secp256k1"
+version = "0.4.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "4c02e954eaeb4ddb29613fee20840c2bbc85ca4396d53e33837e11905363c5f2"
+dependencies = [
+ "ark-ec",
+ "ark-ff",
+ "ark-std",
+]
+
+[[package]]
 name = "ark-secp256r1"
 version = "0.4.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2492,8 +2503,8 @@ name = "consensus-config"
 version = "0.1.0"
 source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a37455265117934dc0b3f56ecb79bd905a4f71e"
 dependencies = [
- "fastcrypto",
- "mysten-network",
+ "fastcrypto 0.1.8",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
  "rand 0.8.5",
  "serde",
  "shared-crypto",
@@ -2518,14 +2529,14 @@ dependencies = [
  "dashmap",
  "enum_dispatch",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "http 1.2.0",
  "itertools 0.13.0",
  "mockall 0.11.4",
  "mysten-common",
  "mysten-metrics",
- "mysten-network",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
  "nom",
  "parking_lot 0.12.3",
  "prometheus",
@@ -2536,7 +2547,7 @@ dependencies = [
  "serde",
  "shared-crypto",
  "strum_macros 0.27.1",
- "sui-http",
+ "sui-http 0.0.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
  "sui-macros",
  "sui-protocol-config",
  "sui-tls",
@@ -3171,7 +3182,7 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "1145d32e826a7748b69ee8fc62d3e6355ff7f1051df53141e7048162fc90481b"
 dependencies = [
  "data-encoding",
- "syn 1.0.109",
+ "syn 2.0.104",
 ]
 
 [[package]]
@@ -3523,7 +3534,7 @@ dependencies = [
  "libc",
  "option-ext",
  "redox_users 0.5.0",
- "windows-sys 0.59.0",
+ "windows-sys 0.60.2",
 ]
 
 [[package]]
@@ -3661,7 +3672,7 @@ name = "dwallet-rng"
 version = "1.0.0"
 dependencies = [
  "commitment",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "group 0.1.0",
  "ika-types",
  "merlin",
@@ -4358,7 +4369,59 @@ dependencies = [
  "ecdsa 0.16.9",
  "ed25519-consensus",
  "elliptic-curve 0.13.8",
- "fastcrypto-derive",
+ "fastcrypto-derive 0.1.3 (git+https://github.com/MystenLabs/fastcrypto?rev=69d496c71fb37e3d22fe85e5bbfd4256d61422b9)",
+ "generic-array",
+ "hex",
+ "hex-literal",
+ "hkdf",
+ "lazy_static",
+ "num-bigint 0.4.6",
+ "once_cell",
+ "p256",
+ "rand 0.8.5",
+ "readonly",
+ "rfc6979 0.4.0",
+ "rsa",
+ "schemars",
+ "secp256k1",
+ "serde",
+ "serde_json",
+ "serde_with",
+ "sha2 0.10.9",
+ "sha3 0.10.8",
+ "signature 2.2.0",
+ "static_assertions",
+ "thiserror 1.0.69",
+ "tokio",
+ "typenum",
+ "zeroize",
+]
+
+[[package]]
+name = "fastcrypto"
+version = "0.1.9"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d1fcb853196c3de7888ed8fad74f419b8c8fbe3b#d1fcb853196c3de7888ed8fad74f419b8c8fbe3b"
+dependencies = [
+ "ark-ec",
+ "ark-ff",
+ "ark-secp256k1",
+ "ark-secp256r1",
+ "ark-serialize",
+ "auto_ops",
+ "base64ct",
+ "bcs",
+ "bech32",
+ "bincode 1.3.3",
+ "blake2",
+ "blst",
+ "bs58 0.4.0",
+ "curve25519-dalek-ng",
+ "derive_more 0.99.18",
+ "digest 0.10.7",
+ "ecdsa 0.16.9",
+ "ed25519-consensus",
+ "elliptic-curve 0.13.8",
+ "fastcrypto-derive 0.1.3 (git+https://github.com/MystenLabs/fastcrypto?rev=d1fcb853196c3de7888ed8fad74f419b8c8fbe3b)",
  "generic-array",
  "hex",
  "hex-literal",
@@ -4396,13 +4459,22 @@ dependencies = [
 ]
 
 [[package]]
+name = "fastcrypto-derive"
+version = "0.1.3"
+source = "git+https://github.com/MystenLabs/fastcrypto?rev=d1fcb853196c3de7888ed8fad74f419b8c8fbe3b#d1fcb853196c3de7888ed8fad74f419b8c8fbe3b"
+dependencies = [
+ "quote",
+ "syn 1.0.109",
+]
+
+[[package]]
 name = "fastcrypto-tbls"
 version = "0.1.0"
 source = "git+https://github.com/MystenLabs/fastcrypto?rev=69d496c71fb37e3d22fe85e5bbfd4256d61422b9#69d496c71fb37e3d22fe85e5bbfd4256d61422b9"
 dependencies = [
  "bcs",
  "digest 0.10.7",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "hex",
  "itertools 0.10.5",
  "rand 0.8.5",
@@ -4420,7 +4492,7 @@ version = "0.1.0"
 source = "git+https://github.com/MystenLabs/fastcrypto?rev=69d496c71fb37e3d22fe85e5bbfd4256d61422b9#69d496c71fb37e3d22fe85e5bbfd4256d61422b9"
 dependencies = [
  "bcs",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "lazy_static",
  "num-bigint 0.4.6",
  "num-integer",
@@ -4446,7 +4518,7 @@ dependencies = [
  "bcs",
  "byte-slice-cast",
  "derive_more 0.99.18",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "ff 0.13.0",
  "im",
  "itertools 0.12.1",
@@ -5677,7 +5749,7 @@ dependencies = [
  "dwallet-classgroups-types",
  "dwallet-mpc-types",
  "dwallet-rng",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "http 1.2.0",
  "ika-config",
  "ika-sui-client",
@@ -5706,7 +5778,7 @@ dependencies = [
  "anyhow",
  "byteorder",
  "bytes",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "ika-config",
  "ika-types",
@@ -5767,7 +5839,7 @@ dependencies = [
  "dwallet-rng",
  "enum_dispatch",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "group 0.1.0",
  "homomorphic_encryption",
@@ -5844,7 +5916,7 @@ dependencies = [
  "bcs",
  "dashmap",
  "ed25519-consensus",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "governor",
  "ika-archival",
@@ -5852,7 +5924,7 @@ dependencies = [
  "ika-types",
  "mysten-common",
  "mysten-metrics",
- "mysten-network",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.58.3)",
  "prometheus",
  "rand 0.8.5",
  "serde",
@@ -5890,7 +5962,7 @@ dependencies = [
  "ika-types",
  "mysten-common",
  "mysten-metrics",
- "mysten-network",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.58.3)",
  "prometheus",
  "reqwest 0.12.12",
  "serde",
@@ -5941,7 +6013,7 @@ dependencies = [
  "bcs",
  "dwallet-classgroups-types",
  "dwallet-mpc-types",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "ika-config",
  "ika-move-contracts",
  "ika-types",
@@ -5994,7 +6066,7 @@ dependencies = [
  "dwallet-classgroups-types",
  "dwallet-mpc-types",
  "dwallet-rng",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "ika-config",
  "ika-move-contracts",
@@ -6045,14 +6117,14 @@ dependencies = [
  "dwallet-mpc-types",
  "enum_dispatch",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "group 0.1.0",
  "hex",
  "ika-protocol-config",
  "jsonrpsee 0.25.1",
  "move-core-types",
  "mpc",
- "mysten-network",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.58.3)",
  "once_cell",
  "prometheus",
  "rand 0.8.5",
@@ -8566,7 +8638,7 @@ dependencies = [
  "antithesis_sdk",
  "anyhow",
  "either",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "mysten-metrics",
  "once_cell",
@@ -8612,7 +8684,7 @@ dependencies = [
  "bcs",
  "bytes",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "http 1.2.0",
  "http-body 1.0.1",
@@ -8626,7 +8698,43 @@ dependencies = [
  "rustls 0.23.27",
  "serde",
  "snap",
- "sui-http",
+ "sui-http 0.0.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
+ "tokio",
+ "tokio-rustls 0.26.1",
+ "tokio-stream",
+ "tonic 0.13.1",
+ "tonic-health",
+ "tower 0.5.2",
+ "tower-http",
+ "tracing",
+]
+
+[[package]]
+name = "mysten-network"
+version = "0.2.0"
+source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.58.3#a0545a819fba114903c880f928339b5cd8805a4a"
+dependencies = [
+ "anemo",
+ "anemo-tower",
+ "async-stream",
+ "bcs",
+ "bytes",
+ "eyre",
+ "fastcrypto 0.1.9",
+ "futures",
+ "http 1.2.0",
+ "http-body 1.0.1",
+ "hyper-rustls 0.27.5",
+ "hyper-util",
+ "multiaddr",
+ "once_cell",
+ "pin-project-lite",
+ "prometheus",
+ "rand 0.8.5",
+ "rustls 0.23.27",
+ "serde",
+ "snap",
+ "sui-http 0.0.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.58.3)",
  "tokio",
  "tokio-rustls 0.26.1",
  "tokio-stream",
@@ -11745,7 +11853,7 @@ source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a3745526511
 dependencies = [
  "bcs",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "serde",
  "serde_repr",
 ]
@@ -11873,7 +11981,7 @@ dependencies = [
  "anyhow",
  "async-trait",
  "bcs",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "move-binary-format",
  "move-bytecode-utils",
@@ -12334,7 +12442,7 @@ dependencies = [
  "colored 2.2.0",
  "csv",
  "datatest-stable",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fastcrypto-zkp",
  "futures",
  "http 1.2.0",
@@ -12551,7 +12659,7 @@ dependencies = [
  "enum_dispatch",
  "ethers",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "lru 0.10.1",
  "move-core-types",
@@ -12597,7 +12705,7 @@ dependencies = [
  "consensus-config",
  "csv",
  "dirs 4.0.0",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "move-vm-config",
  "mysten-common",
  "nonzero_ext",
@@ -12642,7 +12750,7 @@ dependencies = [
  "either",
  "enum_dispatch",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fastcrypto-tbls",
  "fastcrypto-zkp",
  "futures",
@@ -12659,7 +12767,7 @@ dependencies = [
  "move-symbol-pool",
  "mysten-common",
  "mysten-metrics",
- "mysten-network",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
  "nonempty",
  "nonzero_ext",
  "num_cpus",
@@ -12910,7 +13018,7 @@ dependencies = [
  "anyhow",
  "bcs",
  "camino",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "move-binary-format",
  "move-core-types",
  "prometheus",
@@ -12951,7 +13059,7 @@ dependencies = [
  "diesel-async",
  "downcast",
  "either",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fastcrypto-zkp",
  "futures",
  "hex",
@@ -12966,7 +13074,7 @@ dependencies = [
  "move-disassembler",
  "move-ir-types",
  "mysten-metrics",
- "mysten-network",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
  "once_cell",
  "prometheus",
  "rand 0.8.5",
@@ -13051,6 +13159,26 @@ dependencies = [
 ]
 
 [[package]]
+name = "sui-http"
+version = "0.0.0"
+source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.58.3#a0545a819fba114903c880f928339b5cd8805a4a"
+dependencies = [
+ "bytes",
+ "http 1.2.0",
+ "http-body 1.0.1",
+ "http-body-util",
+ "hyper 1.6.0",
+ "hyper-util",
+ "pin-project-lite",
+ "socket2 0.5.8",
+ "tokio",
+ "tokio-rustls 0.26.1",
+ "tokio-util 0.7.13 (registry+https://github.com/rust-lang/crates.io-index)",
+ "tower 0.5.2",
+ "tracing",
+]
+
+[[package]]
 name = "sui-indexer"
 version = "1.51.5"
 source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a37455265117934dc0b3f56ecb79bd905a4f71e"
@@ -13070,7 +13198,7 @@ dependencies = [
  "diesel",
  "diesel-async",
  "diesel_migrations",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "hex",
  "indicatif 0.17.11",
@@ -13190,7 +13318,7 @@ source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a3745526511
 dependencies = [
  "anyhow",
  "bcs",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "move-binary-format",
  "move-bytecode-utils",
  "move-core-types",
@@ -13215,7 +13343,7 @@ dependencies = [
  "cached",
  "chrono",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fastcrypto-zkp",
  "futures",
  "http-body 0.4.6",
@@ -13265,7 +13393,7 @@ version = "0.0.0"
 source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a37455265117934dc0b3f56ecb79bd905a4f71e"
 dependencies = [
  "anyhow",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "jsonrpsee 0.24.9",
  "mysten-metrics",
  "once_cell",
@@ -13288,7 +13416,7 @@ dependencies = [
  "bcs",
  "colored 2.2.0",
  "enum_dispatch",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "itertools 0.13.0",
  "json_to_table",
  "move-binary-format",
@@ -13319,7 +13447,7 @@ source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a3745526511
 dependencies = [
  "anyhow",
  "bip32",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "rand 0.8.5",
  "regex",
  "serde",
@@ -13348,7 +13476,7 @@ version = "0.1.0"
 source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a37455265117934dc0b3f56ecb79bd905a4f71e"
 dependencies = [
  "anyhow",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "mysten-metrics",
  "prometheus",
  "reqwest 0.12.12",
@@ -13402,7 +13530,7 @@ version = "1.51.5"
 source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a37455265117934dc0b3f56ecb79bd905a4f71e"
 dependencies = [
  "anyhow",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "move-binary-format",
  "move-bytecode-utils",
  "move-bytecode-verifier",
@@ -13428,7 +13556,7 @@ source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a3745526511
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fastcrypto-vdf",
  "fastcrypto-zkp",
  "indexmap 2.9.0",
@@ -13451,7 +13579,7 @@ source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a3745526511
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fastcrypto-zkp",
  "linked-hash-map",
  "move-binary-format",
@@ -13472,7 +13600,7 @@ source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a3745526511
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fastcrypto-zkp",
  "linked-hash-map",
  "move-binary-format",
@@ -13493,7 +13621,7 @@ source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a3745526511
 dependencies = [
  "bcs",
  "better_any",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fastcrypto-zkp",
  "indexmap 2.9.0",
  "move-binary-format",
@@ -13532,13 +13660,13 @@ dependencies = [
  "bcs",
  "bytes",
  "dashmap",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fastcrypto-tbls",
  "futures",
  "governor",
  "mysten-common",
  "mysten-metrics",
- "mysten-network",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
  "prometheus",
  "rand 0.8.5",
  "serde",
@@ -13575,7 +13703,7 @@ dependencies = [
  "bin-version",
  "clap",
  "consensus-core",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fastcrypto-zkp",
  "futures",
  "http 1.2.0",
@@ -13583,7 +13711,7 @@ dependencies = [
  "move-vm-profiler",
  "mysten-common",
  "mysten-metrics",
- "mysten-network",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
  "mysten-service",
  "parking_lot 0.12.3",
  "prometheus",
@@ -13591,7 +13719,7 @@ dependencies = [
  "serde",
  "sui-config",
  "sui-core",
- "sui-http",
+ "sui-http 0.0.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
  "sui-json-rpc",
  "sui-json-rpc-api",
  "sui-macros",
@@ -13720,7 +13848,7 @@ version = "0.1.0"
 source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a37455265117934dc0b3f56ecb79bd905a4f71e"
 dependencies = [
  "clap",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "move-core-types",
  "move-vm-config",
  "schemars",
@@ -13801,13 +13929,13 @@ dependencies = [
  "base64 0.21.7",
  "bcs",
  "bytes",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "http 1.2.0",
  "itertools 0.13.0",
  "mime",
  "move-binary-format",
  "move-core-types",
- "mysten-network",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
  "prometheus",
  "prost 0.13.4",
  "prost-types 0.13.4",
@@ -13844,7 +13972,7 @@ dependencies = [
  "bcs",
  "clap",
  "colored 2.2.0",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "futures-core",
  "jsonrpsee 0.24.9",
@@ -13894,11 +14022,11 @@ dependencies = [
  "anemo",
  "anemo-tower",
  "bcs",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "lru 0.10.1",
  "move-package",
  "msim 0.1.0 (git+https://github.com/MystenLabs/mysten-sim.git?rev=cad62679fd180a48c665f842cb80045f8fcfdee9)",
- "mysten-network",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
  "rand 0.8.5",
  "serde",
  "sui-framework",
@@ -13919,7 +14047,7 @@ dependencies = [
  "bcs",
  "byteorder",
  "bytes",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "indicatif 0.17.11",
  "integer-encoding",
@@ -13992,7 +14120,7 @@ dependencies = [
  "chrono",
  "clap",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "futures",
  "hyper 1.6.0",
  "hyper-rustls 0.27.5",
@@ -14035,7 +14163,7 @@ dependencies = [
  "anyhow",
  "futures",
  "mysten-metrics",
- "mysten-network",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
  "prometheus",
  "rand 0.8.5",
  "sui-config",
@@ -14062,7 +14190,7 @@ dependencies = [
  "anemo",
  "anyhow",
  "bcs",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "move-bytecode-utils",
  "mysten-common",
  "prometheus",
@@ -14116,7 +14244,7 @@ dependencies = [
  "axum 0.8.4",
  "axum-server",
  "ed25519",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "pkcs8 0.10.2",
  "rcgen",
  "reqwest 0.12.12",
@@ -14181,7 +14309,7 @@ dependencies = [
  "derive_more 1.0.0",
  "enum_dispatch",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fastcrypto-tbls",
  "fastcrypto-zkp",
  "im",
@@ -14196,7 +14324,7 @@ dependencies = [
  "move-vm-test-utils",
  "mysten-common",
  "mysten-metrics",
- "mysten-network",
+ "mysten-network 0.2.0 (git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5)",
  "nonempty",
  "num-bigint 0.4.6",
  "num-traits",
@@ -14573,7 +14701,7 @@ source = "git+https://github.com/MystenLabs/sui?tag=mainnet-v1.51.5#5a3745526511
 dependencies = [
  "anyhow",
  "bcs",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fastcrypto-zkp",
  "futures",
  "jsonrpsee 0.24.9",
@@ -15605,7 +15733,7 @@ dependencies = [
  "bincode 1.3.3",
  "collectable",
  "eyre",
- "fastcrypto",
+ "fastcrypto 0.1.8",
  "fdlimit",
  "hdrhistogram",
  "itertools 0.13.0",
