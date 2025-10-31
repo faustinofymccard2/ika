@@ -84,7 +84,7 @@ homomorphic_encryption = { git = "https://github.com/dwallet-labs/inkrypto", rev
 anyhow = "1.0.71"
 arc-swap = { version = "1.5.1", features = ["serde"] }
 assert_cmd = "2.0.6"
-async-trait = "0.1.61"
+async-trait = "0.1.89"
 axum = { version = "0.8", default-features = false, features = [
     "macros",
     "tokio",
